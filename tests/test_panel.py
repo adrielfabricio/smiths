@@ -56,7 +56,7 @@ def panel(tmp_path):
 
 
 def test_from_new_agent_to_quit(panel):
-    wait_for("new agent")
+    wait_for("n new   s settings")     # the sidebar is up, and reads keys
     for steps in ([], ["1"]):           # esc leaves the form from a list and from a text field
         press("n")
         wait_for("Account")
@@ -111,7 +111,7 @@ def agents_running(folder):
 
 def test_settings_apply_at_once(panel):
     settings = panel / "config" / "smiths" / "config.json"
-    wait_for("new agent")
+    wait_for("n new   s settings")     # the sidebar is up, and reads keys
     press("s")
     assert "■ on" in wait_for("Other tabs")
     press("Space")
@@ -129,7 +129,7 @@ def test_settings_apply_at_once(panel):
 
 
 def test_moving_between_agents_with_the_keyboard(panel):
-    wait_for("new agent")
+    wait_for("n new   s settings")     # the sidebar is up, and reads keys
     for name in ("alpha", "bravo"):
         press("n")
         wait_for("Account")
