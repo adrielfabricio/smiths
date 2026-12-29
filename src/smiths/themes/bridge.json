@@ -1,0 +1,28 @@
+{
+  "description": "Ice blue and amber on a dark deck.",
+  "colors": {
+    "gradient": ["#7dd3fc", "#a5b4fc", "#fbbf77"],
+    "accent": "#7dd3fc",
+    "text": null,
+    "muted": "#7a8499",
+    "selection": "#1e2a3a",
+    "working": "#7dd3fc",
+    "waiting": "#fbbf24",
+    "done": "#86efac",
+    "error": "#f87171",
+    "branch": "#a5b4fc",
+    "dirty": "#fbbf77",
+    "border": "#2b3546"
+  },
+  "icons": {
+    "prompt": "❯",
+    "starting": "◌",
+    "ready": "○",
+    "waiting": "●",
+    "done": "✓",
+    "error": "✗",
+    "closed": "■",
+    "dirty": "✗"
+  },
+  "spinner": ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
+}

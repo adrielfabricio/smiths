@@ -1,0 +1,16 @@
+{
+  "description": "Deeper colours for light terminals.",
+  "colors": {
+    "gradient": ["#0369a1", "#6d28d9", "#b45309"],
+    "accent": "#0369a1",
+    "muted": "#64748b",
+    "selection": "#dbeafe",
+    "working": "#0369a1",
+    "waiting": "#b45309",
+    "done": "#15803d",
+    "error": "#b91c1c",
+    "branch": "#6d28d9",
+    "dirty": "#b45309",
+    "border": "#cbd5e1"
+  }
+}

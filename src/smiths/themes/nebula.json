@@ -1,0 +1,17 @@
+{
+  "description": "Violet to pink, for late nights.",
+  "colors": {
+    "gradient": ["#a78bfa", "#f472b6", "#fdba74"],
+    "accent": "#c4b5fd",
+    "muted": "#8b82a3",
+    "selection": "#2a2140",
+    "working": "#c4b5fd",
+    "waiting": "#fdba74",
+    "done": "#5eead4",
+    "error": "#fb7185",
+    "branch": "#f472b6",
+    "dirty": "#fdba74",
+    "border": "#3a3052"
+  },
+  "spinner": ["◜", "◠", "◝", "◞", "◡", "◟"]
+}

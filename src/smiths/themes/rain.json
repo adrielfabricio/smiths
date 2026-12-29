@@ -1,0 +1,28 @@
+{
+  "description": "Green glyphs on black. The default.",
+  "colors": {
+    "gradient": ["#d1fae5", "#4ade80", "#16a34a"],
+    "accent": "#4ade80",
+    "text": null,
+    "muted": "#6f8a7a",
+    "selection": "#12291c",
+    "working": "#4ade80",
+    "waiting": "#fbbf24",
+    "done": "#a7f3d0",
+    "error": "#f87171",
+    "branch": "#5eead4",
+    "dirty": "#fbbf24",
+    "border": "#1f3a2b"
+  },
+  "icons": {
+    "prompt": "❯",
+    "starting": "◌",
+    "ready": "○",
+    "waiting": "●",
+    "done": "✓",
+    "error": "✗",
+    "closed": "■",
+    "dirty": "✗"
+  },
+  "spinner": ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "A nod to robbyrussell: green arrow, cyan folder, red branch.",
+  "colors": {
+    "gradient": ["#4ade80", "#22d3ee"],
+    "accent": "#4ade80",
+    "muted": "#808080",
+    "selection": "#1c2b22",
+    "working": "#22d3ee",
+    "waiting": "#facc15",
+    "done": "#4ade80",
+    "error": "#f87171",
+    "branch": "#f87171",
+    "dirty": "#facc15",
+    "border": "#30363d"
+  },
+  "icons": { "prompt": "➜" }
+}
