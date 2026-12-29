@@ -22,9 +22,11 @@ def parse(porcelain):
 
 
 def read(folder):
+    # The folder may not be trusted: do not run the fsmonitor it sets, here or in a submodule.
     try:
-        r = subprocess.run(["git", "-C", folder, "status", "--porcelain", "-b"], text=True,
-                           capture_output=True, timeout=5, stdin=subprocess.DEVNULL,
+        r = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", folder, "status",
+                            "--porcelain", "-b", "--ignore-submodules=dirty"],
+                           text=True, capture_output=True, timeout=5, stdin=subprocess.DEVNULL,
                            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
     except (OSError, subprocess.SubprocessError):
         return None

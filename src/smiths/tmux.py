@@ -20,6 +20,11 @@ def tmux(*args):
     return r.stdout.rstrip("\n") if r.returncode == 0 else None
 
 
+def literal(text):
+    """Text for an option that tmux expands, such as a start folder, kept as it is."""
+    return str(text).replace("#", "##")
+
+
 def version():
     if not shutil.which("tmux"):
         return None

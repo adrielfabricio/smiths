@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import config, git, meter, notify, outside, theme, view
 from .term import Screen
-from .tmux import popup, styles, tmux
+from .tmux import literal, popup, styles, tmux
 
 # Claude Code uses fewer colours inside tmux unless told otherwise. tmux adapts them to the
 # terminal by itself, and does it better.
@@ -114,7 +114,7 @@ class Sidebar:
             # Set only for the command, because macOS changes the shell's startup for it too.
             line = "TERM_PROGRAM=Apple_Terminal " + line
         pane = tmux("new-window", "-d", "-P", "-F", "#{pane_id}", "-t", "stash:",
-                    "-c", req["folder"], "-e", f"SMITHS_ID={ident}", *FULL_COLOR,
+                    "-c", literal(req["folder"]), "-e", f"SMITHS_ID={ident}", *FULL_COLOR,
                     config.user_shell(), "-ic", line)
         if not pane:
             return self.say("tmux could not open the agent")
@@ -493,6 +493,11 @@ class Sidebar:
             return (agent.tokens, None) if agent.tokens else None
         return (agent.meter["tokens"], agent.meter["limit"]) if agent.meter.get("tokens") else None
 
+    def git_of(self, agent):
+        """Branch and changes, once Claude has started: git can run programs a folder sets."""
+        started = agent.outside or agent.state.get("session")
+        return self.git.get(agent.cwd) if started else None
+
     def plan_limits(self, now):
         """How much of each account's plan is used, from the agent that heard last."""
         latest = {}
@@ -510,7 +515,7 @@ class Sidebar:
             "agents": [{"id": a.ident, "account": a.account, "name": a.name, "status": a.status,
                         "since": a.state.get("since", 0), "detail": a.state.get("detail"),
                         "outside": a.outside, "meter": self.meter_of(a),
-                        "git": self.git.get(a.cwd)} for a in self.ordered()],
+                        "git": self.git_of(a)} for a in self.ordered()],
             "accounts": [a["name"] for a in self.cfg["accounts"]],
             "limits": self.plan_limits(time.time()),
             "selected": self.selected, "open": is_open, "help": self.help,

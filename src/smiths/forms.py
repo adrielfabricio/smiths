@@ -8,7 +8,7 @@ import uuid
 from pathlib import Path
 
 from . import accounts, config, theme
-from .ansi import clip, paint, width
+from .ansi import clean, clip, paint, width
 from .term import Line, Screen
 
 
@@ -17,8 +17,8 @@ class Prompter:
         self.c, self.icons = th["colors"], th["icons"]
 
     def step(self, title, note=""):
-        print(f"  {paint('◇', self.c['accent'])} {paint(title, bold=True)}"
-              + (f"  {paint(note, self.c['muted'])}" if note else ""))
+        print(f"  {paint('◇', self.c['accent'])} {paint(clean(title), bold=True)}"
+              + (f"  {paint(clean(note), self.c['muted'])}" if note else ""))
 
     def text(self, title, note="", default="", hint=None, complete=None, check=None):
         """Ask for a line of text. Esc cancels.
@@ -38,9 +38,9 @@ class Prompter:
                     start = 0
                     while width(line.text[start:line.at]) > room:
                         start += 1
-                    shown = clip(line.text[start:], room + 1)
+                    shown = clip(clean(line.text[start:]), room + 1)
                     column = 4 + width(line.text[start:line.at])
-                    below = paint(clip(below, room), self.c[color])
+                    below = paint(clip(clean(below), room), self.c[color])
                     screen.write(f"\r\x1b[J  │ {shown}\r\n    {below}"
                                  f"\x1b[A\r\x1b[{column}C")
                     for key in screen.read(None):
@@ -54,7 +54,7 @@ class Prompter:
                             answer = line.text.strip() or default
                             problem = check(answer) if check else ""
                             if not problem:
-                                screen.write(f"\r\x1b[J  │ {clip(line.text, room)}\r\n")
+                                screen.write(f"\r\x1b[J  │ {clip(clean(line.text), room)}\r\n")
                                 return answer
                         else:
                             line.key(key)
@@ -62,11 +62,12 @@ class Prompter:
                 screen.write("\x1b[?2004l\x1b[J")
 
     def info(self, text, color="muted"):
-        print(f"  {paint('│', self.c['border'])} {paint(text, self.c[color])}")
+        print(f"  {paint('│', self.c['border'])} {paint(clean(text), self.c[color])}")
 
     def choose(self, title, options, start=0):
         """Pick one of (label, note) with the arrows, a number, or enter."""
         self.step(title)
+        options = [(clean(label), clean(note)) for label, note in options]
         at = start
         with Screen(alternate=False) as screen:
             while True:
@@ -96,6 +97,7 @@ class Prompter:
     def pick(self, title, options, on):
         """Tick any number of (label, note). Returns the ticked positions, at least one."""
         self.step(title, "space to tick, enter to confirm")
+        options = [(clean(label), clean(note)) for label, note in options]
         at, on = 0, list(on)
         with Screen(alternate=False) as screen:
             room = screen.dimensions()[0] - 6

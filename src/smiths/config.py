@@ -93,7 +93,10 @@ def slug(text):
 
 
 def self_command():
-    """Start this package again with the same Python, installed or straight from a clone."""
+    """Start this package again with the same Python, installed or straight from a clone.
+
+    Isolated (-I), or Python would also import from the folder smiths was opened in.
+    """
     root = str(Path(__file__).resolve().parent.parent)
     boot = f"import sys; sys.path.insert(0, {root!r}); from {APP}.cli import main; sys.exit(main())"
-    return [sys.executable, "-c", boot]
+    return [sys.executable, "-I", "-c", boot]
